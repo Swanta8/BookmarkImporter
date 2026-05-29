@@ -2,6 +2,7 @@
 .DS_Store
 *.bak
 
-# Build-artifacten (de release-zip wordt apart gemaakt)
+# Build-artifacten (de release-zip en iconset worden apart gemaakt)
 BookmarkImporter.zip
 *.zip
+build/

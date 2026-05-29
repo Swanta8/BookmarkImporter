@@ -1,38 +1,48 @@
+<div align="center">
+
+<img src="assets/icon-1024.png" alt="Bookmark Importer" width="150"/>
+
 # Bookmark Importer
 
-Eén klik om een set bladwijzers in **Google Chrome** te zetten. Werkt op elke Mac —
-**geen installatie of extra software nodig** (gebruikt alleen wat al op macOS zit,
-geen Python). Alles is platte tekst, dus je kunt het gerust bekijken voordat je het draait.
+**Eén klik om een set bladwijzers in Google Chrome te zetten — op elke Mac, zonder installatie.**
+
+[![Release](https://img.shields.io/github/v/release/Swanta8/BookmarkImporter?label=download&color=2563eb)](https://github.com/Swanta8/BookmarkImporter/releases/latest)
+[![Platform](https://img.shields.io/badge/platform-macOS%2010.13%2B-black?logo=apple)](https://github.com/Swanta8/BookmarkImporter)
+[![Dependencies](https://img.shields.io/badge/dependencies-geen-22c55e)](https://github.com/Swanta8/BookmarkImporter)
+[![License](https://img.shields.io/github/license/Swanta8/BookmarkImporter?color=2563eb)](LICENSE)
+
+</div>
 
 ---
 
-## ⬇️ Downloaden (voor wie het gewoon wil gebruiken)
+Bookmark Importer gebruikt **alleen wat al op macOS zit** (geen Python, geen extra
+software). Alles is platte tekst, dus je kunt het gerust bekijken voordat je het draait.
+
+## ⬇️ Downloaden
 
 **Makkelijkste manier — geen GitHub-account of git nodig:**
 
-1. Ga naar de **[Releases-pagina](../../releases/latest)**.
+1. Ga naar de **[Releases-pagina](https://github.com/Swanta8/BookmarkImporter/releases/latest)**.
 2. Download **`BookmarkImporter.zip`** onder *Assets*.
 3. Dubbelklik de zip om uit te pakken.
 
 > Of via de groene **`< > Code`**-knop bovenaan → **Download ZIP**.
-> (Bij deze manier kunnen uitvoer-rechten verloren gaan — zie *Rechten herstellen* onderaan.)
+> (Bij die manier kunnen uitvoer-rechten verloren gaan — zie *[Rechten herstellen](#-rechten-herstellen-alleen-na-zip-download-indien-nodig)*.)
 
 ### Eerste keer openen
 macOS blokkeert apps van buiten de App Store de eerste keer. Daarom:
 
 1. **Rechtermuisklik** op `Bookmark Importer.app` → **Open** → in de waarschuwing
-   nog een keer **Open**. (Dubbelklikken werkt pas daarna.)
+   nog een keer **Open**. *(Dubbelklikken werkt pas daarna.)*
 2. Klik op **Importeren**. Chrome sluit even af, de bladwijzers worden toegevoegd
    en Chrome start opnieuw.
 
----
+## 📝 Je eigen bladwijzer-lijst (JSON) maken
 
-## 📝 Stappenplan: je eigen bladwijzer-lijst (JSON) maken
+Drie manieren, van makkelijk naar handmatig:
 
-Je hebt **drie manieren**, van makkelijk naar handmatig:
-
-### A) Automatisch uit je eigen Chrome halen (makkelijkst)
-1. Dubbelklik **`exporteer-bookmarks.command`** (eerste keer: rechtsklik → Open).
+### A) Automatisch uit je eigen Chrome halen *(makkelijkst)*
+1. Dubbelklik **`exporteer-bookmarks.command`** *(eerste keer: rechtsklik → Open)*.
 2. Het schrijft je huidige Chrome-bladwijzers naar **`bookmarks.json`** naast de app.
 3. Klaar om te delen of te importeren.
 
@@ -51,7 +61,7 @@ Open **`bookmarks.json`** in een platte-tekst-editor (géén TextEdit-RTF). Form
 - Leg `bookmarks.json` **naast** de app, dan gebruikt de app die. Anders pakt hij de
   ingebouwde voorbeeldlijst.
 
-### C) Je lijst "in de app bakken" (voor AirDrop)
+### C) Je lijst "in de app bakken" *(voor AirDrop)*
 Een los `bookmarks.json` reist **niet** mee als je alleen de app AirDropt. Wil je dat
 iedereen jouw lijst krijgt met alleen de app?
 
@@ -59,48 +69,32 @@ iedereen jouw lijst krijgt met alleen de app?
 2. Dubbelklik **`update-lijst-in-app.command`** — dat zet je lijst ín de app.
 3. AirDrop daarna alleen `Bookmark Importer.app`; je lijst reist mee.
 
----
+## 🧭 Welk bestand wanneer?
 
-## 🧭 Welk commando wanneer? (overzicht)
-
-| Bestand / commando | Wanneer gebruiken | Wat het doet |
+| Bestand | Wanneer gebruiken | Wat het doet |
 |---|---|---|
-| `Bookmark Importer.app` | Je wilt bladwijzers **importeren** | Voegt de lijst toe aan Chrome (1 klik) |
-| `exporteer-bookmarks.command` | Je wilt je **huidige** Chrome-bladwijzers vastleggen | Schrijft ze naar `bookmarks.json` |
-| `update-lijst-in-app.command` | Je gaat de **app AirDroppen** met jouw lijst | Bakt `bookmarks.json` in de app |
-| `push-naar-andere-mac.command` | Je wilt **rechtstreeks** naar een andere Mac sturen | Stuurt + importeert via SSH/netwerk |
+| **`Bookmark Importer.app`** | Bladwijzers **importeren** | Voegt de lijst toe aan Chrome (1 klik) |
+| **`exporteer-bookmarks.command`** | Je **huidige** bladwijzers vastleggen | Schrijft ze naar `bookmarks.json` |
+| **`update-lijst-in-app.command`** | De **app AirDroppen** met jouw lijst | Bakt `bookmarks.json` in de app |
+| **`push-naar-andere-mac.command`** | **Rechtstreeks** naar een andere Mac sturen | Stuurt + importeert via SSH/netwerk |
 
----
-
-## 🔁 Voor jezelf: project overal ophalen en bijwerken (git)
-
-Eenmalig op een nieuwe Mac ophalen:
+## 🔁 Voor jezelf: overal ophalen & bijwerken (git)
 
 ```bash
+# Eenmalig ophalen op een nieuwe Mac:
 git clone https://github.com/Swanta8/BookmarkImporter.git
 cd BookmarkImporter
-```
 
-Laatste versie binnenhalen (na wijzigingen op GitHub):
-
-```bash
+# Laatste versie binnenhalen:
 git pull
+
+# Je wijzigingen publiceren:
+git add -A && git commit -m "Bladwijzers bijgewerkt" && git push
 ```
 
-Je eigen wijzigingen terugzetten naar GitHub:
+> Bij `git clone` blijven de uitvoer-rechten van de scripts bewaard — geen extra stap nodig.
 
-```bash
-git add -A
-git commit -m "Bladwijzers bijgewerkt"
-git push
-```
-
-> Tip: gedownloade `.command`-scripts en de app-launcher kunnen na een ZIP-download
-> hun uitvoer-recht kwijt zijn. Zie hieronder.
-
----
-
-## 🛟 Rechten herstellen (alleen na ZIP-download, indien nodig)
+## 🛟 Rechten herstellen *(alleen na ZIP-download, indien nodig)*
 
 Krijg je *"kan niet worden geopend"* of doet een `.command` niets? Open **Terminal**,
 sleep de projectmap erin om het pad te krijgen, en draai eenmalig:
@@ -109,11 +103,8 @@ sleep de projectmap erin om het pad te krijgen, en draai eenmalig:
 chmod +x "Bookmark Importer.app/Contents/MacOS/launcher" *.command
 ```
 
-(Bij `git clone` is dit niet nodig — git bewaart de uitvoer-rechten.)
-
----
-
 ## ℹ️ Goed om te weten
+
 - Voegt **toe** en gooit niets weg. Bestaande URL's worden overgeslagen, dus meerdere
   keren draaien is veilig (geen dubbele).
 - Werkt op het **laatst gebruikte Chrome-profiel**.
@@ -123,4 +114,10 @@ chmod +x "Bookmark Importer.app/Contents/MacOS/launcher" *.command
   "extern: bookmarks.json"). Controleer dat `bookmarks.json` exact zo heet (niet
   `bookmarks.json.txt`) en in dezelfde map als de app staat.
 
-Meer details staan in [`LEESMIJ.md`](LEESMIJ.md).
+Meer details staan in **[`LEESMIJ.md`](LEESMIJ.md)**.
+
+---
+
+<div align="center">
+<sub>Gemaakt met ❤️ voor KeyPro · MIT-licentie</sub>
+</div>
