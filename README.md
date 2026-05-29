@@ -11,6 +11,12 @@
 [![Dependencies](https://img.shields.io/badge/dependencies-geen-22c55e)](https://github.com/Swanta8/BookmarkImporter)
 [![License](https://img.shields.io/github/license/Swanta8/BookmarkImporter?color=2563eb)](LICENSE)
 
+<br/>
+
+<img src="assets/screenshot-dialog.png" alt="Bevestigingsvenster van Bookmark Importer" width="480"/>
+
+<sub>Eén klik, één bevestiging — en je bladwijzers staan in Chrome.</sub>
+
 </div>
 
 ---
@@ -36,6 +42,24 @@ macOS blokkeert apps van buiten de App Store de eerste keer. Daarom:
    nog een keer **Open**. *(Dubbelklikken werkt pas daarna.)*
 2. Klik op **Importeren**. Chrome sluit even af, de bladwijzers worden toegevoegd
    en Chrome start opnieuw.
+
+### 🔒 App opent niet? Goedkeuren in Systeeminstellingen
+Zegt macOS *"kan niet worden geopend omdat de ontwikkelaar niet kan worden
+geverifieerd"* en lukt rechtermuisklik → Open ook niet? Keur de app dan handmatig goed:
+
+1. Open  → **Systeeminstellingen**.
+2. Ga naar **Privacy en beveiliging** (Engels: *Privacy & Security*).
+3. Scroll helemaal naar onderen, naar het kopje **Beveiliging**.
+4. Daar staat een melding zoals *"'Bookmark Importer' is geblokkeerd omdat het niet
+   van een bekende ontwikkelaar afkomstig is."* → klik op **Toch openen**
+   (*Open Anyway*).
+5. Bevestig met je **wachtwoord of Touch ID** en kies in het laatste venster nogmaals
+   **Open**.
+
+> **Hetzelfde geldt voor de `.command`-scripts** (`exporteer-bookmarks.command` enz.).
+> Worden die geblokkeerd, dan verschijnt na een poging om ze te openen óók in
+> *Privacy en beveiliging → Beveiliging* een **Toch openen**-knop. Keur ze daar één
+> voor één goed; daarna werken ze gewoon met dubbelklik.
 
 ## 📝 Je eigen bladwijzer-lijst (JSON) maken
 
