@@ -1,0 +1,7 @@
+# macOS
+.DS_Store
+*.bak
+
+# Build-artifacten (de release-zip wordt apart gemaakt)
+BookmarkImporter.zip
+*.zip

@@ -1,0 +1,6 @@
+[
+  { "name": "KeyPro",       "url": "https://keypro.nl" },
+  { "name": "HubSpot",      "url": "https://app.hubspot.com",      "folder": "Werk" },
+  { "name": "Claude",       "url": "https://claude.ai",            "folder": "Werk" },
+  { "name": "Current RMS",  "url": "https://app.current-rms.com",  "folder": "Werk" }
+]

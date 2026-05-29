@@ -1,0 +1,76 @@
+#!/bin/bash
+# Bookmark Importer - launcher (geen Python/Command Line Tools nodig)
+set -u
+
+HERE="$(cd "$(dirname "$0")" && pwd)"      # .../Contents/MacOS
+APP="$(cd "$HERE/../.." && pwd)"           # .../Bookmark Importer.app
+OUTSIDE="$(cd "$APP/.." && pwd)"           # map waarin de .app staat
+RES="$APP/Contents/Resources"
+CHROME_DIR="$HOME/Library/Application Support/Google/Chrome"
+TITLE="Bookmark Importer"
+OSA="/usr/bin/osascript"
+
+# Chrome geinstalleerd?
+if [ ! -d "$CHROME_DIR" ] && [ ! -d "/Applications/Google Chrome.app" ]; then
+  "$OSA" <<EOF
+display dialog "Google Chrome lijkt niet geinstalleerd op deze Mac." buttons {"OK"} default button "OK" with icon stop with title "$TITLE"
+EOF
+  exit 1
+fi
+
+# Welke lijst? Een bestand naast de app gaat voor de ingebouwde.
+# Ook .txt-varianten herkennen (TextEdit voegt soms een extensie toe).
+LIST=""; SRC="ingebouwde lijst"
+for cand in "$OUTSIDE/bookmarks.json" "$OUTSIDE/bookmarks.json.txt" "$OUTSIDE/bookmarks.txt"; do
+  if [ -f "$cand" ]; then LIST="$cand"; SRC="extern: $(basename "$cand")"; break; fi
+done
+[ -z "$LIST" ] && LIST="$RES/bookmarks.json"
+
+# Aantal in de lijst (via JXA, geen python nodig)
+COUNT="$("$OSA" -l JavaScript -e 'function run(a){ObjC.import("Foundation");var s=$.NSString.stringWithContentsOfFileEncodingError(a[0],$.NSUTF8StringEncoding,null);try{return String(JSON.parse(ObjC.unwrap(s)).length)}catch(e){return "?"}}' "$LIST" 2>/dev/null || echo "?")"
+
+# Bevestiging
+"$OSA" <<EOF 2>/dev/null
+display dialog "Bron: $SRC
+$COUNT bladwijzers worden toegevoegd aan Google Chrome.
+
+Chrome wordt eerst afgesloten (sla open werk op!) en daarna opnieuw gestart.
+
+Doorgaan?" buttons {"Annuleren","Importeren"} default button "Importeren" cancel button "Annuleren" with icon note with title "$TITLE"
+EOF
+if [ $? -ne 0 ]; then exit 0; fi
+
+# Chrome netjes afsluiten
+"$OSA" -e 'tell application "Google Chrome" to quit' >/dev/null 2>&1
+for _ in $(seq 1 25); do /usr/bin/pgrep -x "Google Chrome" >/dev/null 2>&1 || break; sleep 0.3; done
+/usr/bin/pgrep -x "Google Chrome" >/dev/null 2>&1 && /usr/bin/pkill -x "Google Chrome"
+sleep 0.6
+
+# Importeren via JXA
+RESULT="$("$OSA" -l JavaScript "$RES/import_bookmarks.js" "$CHROME_DIR" "$LIST" 2>&1)"
+
+# Chrome opnieuw openen
+/usr/bin/open -a "Google Chrome" >/dev/null 2>&1 || true
+
+# Resultaat tonen
+case "$RESULT" in
+  OK\ *)
+    ADDED="$(printf '%s' "$RESULT" | sed -n 's/.*added=\([0-9][0-9]*\).*/\1/p')"
+    SKIPPED="$(printf '%s' "$RESULT" | sed -n 's/.*skipped=\([0-9][0-9]*\).*/\1/p')"
+    "$OSA" <<EOF >/dev/null 2>&1
+display dialog "Klaar!
+
+$ADDED bladwijzers toegevoegd
+$SKIPPED overgeslagen (bestonden al)
+
+Chrome is opnieuw gestart." buttons {"OK"} default button "OK" with icon note with title "$TITLE"
+EOF
+    ;;
+  *)
+    "$OSA" <<EOF >/dev/null 2>&1
+display dialog "Er ging iets mis:
+
+$RESULT" buttons {"OK"} default button "OK" with icon stop with title "$TITLE"
+EOF
+    ;;
+esac
